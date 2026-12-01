@@ -6,23 +6,40 @@
 using namespace std;
 //vector of room pointers <Room*>
 
-Room :: Room(char* item, const char* desc, const map<int, char>& exit){
-  item = new char[strlen(newItem) + 1];
-  strcpy(item, newItem);
-  desc = new char[strlen(newTitle) + 1];
-  strcpy(desc, newDesc);
-  .push_back(<Room*>);
+Room :: Room(const char desc[]){
+  strcpy(desc, d);
 
 
 }
 
-char* Room::getItem(){
-  return item;
+void Room::addExit(int direction, Room* room){
+  exit[direction] = room;
 }
 
-char* Room::getDescription(){
-  return desc;
+Room* Room::getExit(int direction){
+  if (exit.find(direction) != exit.end()){
+  return exit[direction];
+  }
+  return 0;
 }
-map<int, char> Room::getExit(){
-  return exit;
+void Room::addItem(Item item){
+  item.push_back(item);
+}
+
+bool Room:: removeItem(const char name[], Item& foundItem) {
+  for (int i = 0; i < item.size(); i++){
+    if (strcmp(item[i].name, name) ==0){
+      foundItem = item[i];
+      item.erase(item.begin() + i);
+      return true;
+    }
+  }
+  return false;
+}
+
+void Room::display(){
+  //north south east west
+
+  //room name and desc
+
 }

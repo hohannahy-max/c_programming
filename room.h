@@ -1,23 +1,30 @@
-#ifndef ROOM
-#define ROOM
+#ifndef ROOM_H
+#define ROOM_H
 
 #include <iostream>
 #include <map>
 #include <vector>
+#include <cstring>
+#include "item.h"
+
 
 including namespace std;
 
 class Room{
- protected:
-  char* item;
-  char* desc;
-  char* exit;
+ private:
+  vector<Item> item;
+  char desc[200];
+  map<int,Room*> exit; //north = 0, south = 1, east = 2, west = 3
 
  public:
-  Room(char* item, const char* desc, const map<int, char>& exit);
+  Room(const char desc[]);
 
-  char* getItem();
-  char* getDescription();
-  char* getExit();
+  void addExit(const char direction[], Room* room);
+  Room* getExit(const char direction);
+
+  void addItem(Item item);
+  bool removeItem(const char name[], Item& foundItem);
+
+  void display();
 };
 #endif
