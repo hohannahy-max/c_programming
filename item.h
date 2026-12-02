@@ -4,12 +4,10 @@
 using namespace std;
 
 struct Item{
-  char name[];
-  char description[];
+  char name[30];
 
-  Item(const char n[], cosnt char d[]){
+  Item(const char n[]){
     strcpy(name,n);
-    strcpy(desc,d);
   }
 };
 

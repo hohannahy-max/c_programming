@@ -38,8 +38,33 @@ bool Room:: removeItem(const char name[], Item& foundItem) {
 }
 
 void Room::display(){
-  //north south east west
+  cout << "There are exits" << endl;
+  for (auto it = exit.begin(); it != exit.end(); it++){
+    if(it->first == 0){
+      cout << "north ";
+    }
+    if(it->first == 1){
+      cout << "south ";
+    }
+    if(it->first == 2){
+      cout << "east ";
+    }
+    if(it->first == 3){
+      cout << "west ";
+    }
+  }
+ 
+  cout << endl;
 
-  //room name and desc
+  cout << "Items in this room: " << endl;
 
+  if (item.empty()){
+    cout << "none" <<endl;
+  }
+  else{
+    for ( int i = 0; i < items.size(); i++){
+      cout << items[i].name << endl;
+    }
+
+  }
 }

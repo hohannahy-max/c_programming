@@ -2,6 +2,7 @@
 #include <csring>
 #include <vector>
 #include "room.h"
+#include "item.h"
 
 using namespace std;
 
@@ -9,10 +10,22 @@ using namespace std;
 //pick up and drop items
 //print out room
 //struct item
-sxs
 
-void print(){
-  cout << "You are in the " << name<< endl;
-  cout << "Description: " << desc;
-  cout << "Item(s): " << item; 
+int main(){
+
+  vector<Room*> room;
+  const int north = 0;
+  const int south = 1;
+  const int east = 2;
+  const int west = 3;
+  bool playing = true;
+
+  //create rooms
+
+
+  //create items
+
+ while(playing){
+
+ }
 }
