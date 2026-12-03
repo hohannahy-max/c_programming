@@ -1,5 +1,5 @@
 #include <iostream>
-#include <csring>
+#include <cstring>
 #include <vector>
 #include "room.h"
 #include "item.h"
@@ -23,27 +23,27 @@ int main(){
   bool playing = true;
 
   //create rooms
-  room.push_back(new Room("")); //0
-  room.push_back(new Room("")); //1
-  room.push_back(new Room("")); //2
-  room.push_back(new Room("")); //3
-  room.push_back(new Room("")); //4
-  room.push_back(new Room("")); //5
-  room.push_back(new Room("")); //6
-  room.push_back(new Room("")); //7
-  room.push_back(new Room("")); //8
-  room.push_back(new Room("")); //9
-  room.push_back(new Room("")); //10
-  room.push_back(new Room("")); //11
-  room.push_back(new Room("")); //12
-  room.push_back(new Room("")); //13
-  room.push_back(new Room("")); //14
+  room.push_back(new Room("The Grinch and his dog Max are plotting to steal Christmas.")); //0
+  room.push_back(new Room("blah blah blah ya yap")); //1
+  room.push_back(new Room("Grandma, what big teeth you have!")); //2
+  room.push_back(new Room("Tick tock. Tick tock. Tick tock.")); //3
+  room.push_back(new Room("Truly everyone is miserable at some point. Except the evil ones.")); //4
+  room.push_back(new Room("And then there were none...")); //5
+  room.push_back(new Room("Empty brain. No ridges no lumps.")); //6
+  room.push_back(new Room("Another scary thing. Alienation.")); //7
+  room.push_back(new Room("In the rose garden, a fox asks to be tamed.")); //8
+  room.push_back(new Room("What an intelligent rat! Hope nothing bad happens to it.")); //9
+  room.push_back(new Room("Illogical bureaucratic nightmare. Truly the top scariest things ever")); //10
+  room.push_back(new Room("Big brother is always watching you.")); //11
+  room.push_back(new Room("Organ harvesting.")); //12
+  room.push_back(new Room("I wish I had a painting that would turn ugly instead of me turning ugly.")); //13
+  room.push_back(new Room("Thou mayest.")); //14
 
   //room pointers
   Room* grinch = room[0];
   Room* eyes = room[1];
   Room* red = room[2];
-  Room* handmaid = room[3];
+  Room* telltale = room[3];
   Room* miserables = room[4];
   Room* none = room[5];
   Room* world = room[6];
@@ -54,13 +54,32 @@ int main(){
   Room* nineteen = room[11];
   Room* never = room[12];
   Room* dorian = room[13];
-  Room* eden = room[14]; //exit of exit
+  Room* eden = room[14]; // the exits of exit
 
   //room connections
-  connect(grinch,2,as,3);
+  //north = 0, south = 1, east = 2, west = 3
+  connect(grinch,3,eyes,2);
+  connect(eyes, 0, red, 1);
+  connect(red, 3, telltale,2);
 
+  connect(grinch, 2, miserables,3);
+  connect(miserables, 0, none, 1);
+  connect(none, 2, world, 3);
+  connect(none, 0, metamorph, 1);
+  connect(metamorph, 0, prince, 1);
+  connect(prince, 3, algernon, 2);
+  connect(algernon, 3, trial, 2);
+  connect(algernon, 0, nineteen, 1);
+  connect(prince, 2, never, 3);
+  connect(never, 0, dorian, 1);
+  connect(dorian, 2, eden, 3);
+  
   //create items
-  nineteen->addItem(Item("Cage"));
+  nineteen->addItem(Item("A rat cage for your face"));
+  red ->addItem(Item("A little red hood. Wonder who that could be from?"));
+  world->addItem(Item("Soma. A gramme is better than a damn :DDD"));
+  prince->addItem(Item("A rose. What is essential is invisble to the eye."));
+  metamorph->addItem(Item("A very large beetle stares deeply into your eyes. Take him with you?"));
 
   //player start in grinch room
   Room* currentRoom = grinch;
@@ -94,12 +113,12 @@ int main(){
        currentRoom = nextRoom;
      }
      else{
-       cout << "You cannot go in that direction" << endl:
+       cout << "You cannot go in that direction" << endl;
  }
 }
 
    // picking up an item
-   else if (strcmp(command, "take", 20)==0){
+   else if (strcmp(command, "take")==0){
      //type item after take
      //removeitem
      //pushback found item
@@ -108,7 +127,7 @@ int main(){
 
    }
    //dropping an item
-   else if (strcmp(command, "drop", 20)== 0){
+   else if (strcmp(command, "drop")== 0){
 
 
    }
@@ -156,3 +175,4 @@ int main(){
  }
 
  // delete to prevent memory leak
+}

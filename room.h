@@ -7,8 +7,7 @@
 #include <cstring>
 #include "item.h"
 
-
-including namespace std;
+using namespace std;
 
 class Room{
  private:
@@ -19,8 +18,8 @@ class Room{
  public:
   Room(const char desc[]);
 
-  void addExit(const char direction[], Room* room);
-  Room* getExit(const char direction);
+  void addExit(int direction, Room* room);
+  Room* getExit(int direction);
 
   void addItem(Item item);
   bool removeItem(const char name[], Item& foundItem);
