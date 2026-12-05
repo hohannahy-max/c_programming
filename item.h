@@ -4,7 +4,7 @@
 using namespace std;
 
 struct Item{
-  char name[30];
+  char name[200];
 
   Item(const char n[]){
     strcpy(name,n);

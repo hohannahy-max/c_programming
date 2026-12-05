@@ -99,17 +99,40 @@ int main(){
 }
 
    // picking up an item
-   else if (strcmp(command, "take", 20)==0){
-     //type item after take
-     //removeitem
-     //pushback found item
-     
+   else if (strncmp(command, "take", 20)==0){
+     strcpy(itemName, command + 20);
 
+     Item foundItem("");
 
+     if (currentRoom->removeItem(itemName, foundItem)){
+       inventory.push_back(foundItem);
+
+       cout << "You took a " << foundItem.name << endl;
+   }
+     else{
+       cout<< "That's not in this room" << endl;
+     }
    }
    //dropping an item
    else if (strcmp(command, "drop", 20)== 0){
+     strcpy(itemName, command +20);
 
+     bool found = false
+
+       for (int i = 0; i<inventory.size(); i++){
+	 if (strcmp(inventory[i].name, itemName == 0)){
+
+	     currentRoom->addItem(inventoru[i]);
+	     cout << "You dropped" << inventory[i].name << endl;
+	     inventory.erase(inventory.begin() + i);
+
+	     found = true;
+	   }
+
+       }
+     if (!found){
+       cout << "You don't have that item." << endl;
+     }
 
    }
 
@@ -147,12 +170,17 @@ int main(){
      cout << "invalid command. Type help for commands" << endl;
    }
    // win condition
-   if (playing && currentRoom == eden && inventory.size() == 3 //whatever number
-       )
+   if (playing && currentRoom == eden && inventory.size() == 5)//pick up all items and enter the exit of exits room.
      {
        cout << "You escaped!" << endl;
        playing = false;
-       }
+
+     }
+   for (int = 0, i <room.size(), i++){
+     delete room[i];
+   }
+   room.clear();
+   return 0;
  }
 
  // delete to prevent memory leak
