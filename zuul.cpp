@@ -75,11 +75,11 @@ int main(){
   connect(dorian, 2, eden, 3);
   
   //create items
-  nineteen->addItem(Item("A rat cage for your face"));
-  red ->addItem(Item("A little red hood. Wonder who that could be from?"));
-  world->addItem(Item("Soma. A gramme is better than a damn :DDD"));
-  prince->addItem(Item("A rose. What is essential is invisble to the eye."));
-  metamorph->addItem(Item("A very large beetle stares deeply into your eyes. Take him with you?"));
+  nineteen->addItem(Item("rat cage"));
+  red ->addItem(Item("red hood"));
+  world->addItem(Item("soma"));
+  prince->addItem(Item("rose"));
+  metamorph->addItem(Item("beetle"));
 
   //player start in grinch room
   Room* currentRoom = grinch;
@@ -118,7 +118,7 @@ int main(){
 }
 
    // picking up an item
-   else if (strncmp(command, "take", 20)==0){
+   else if (strncmp(command, "take", 5)==0){
      strcpy(itemName, command + 20);
 
 
@@ -135,15 +135,15 @@ int main(){
    }
    //dropping an item
 
-   else if (strcmp(command, "drop", 20)== 0){
+   else if (strncmp(command, "drop", 5)== 0){
      strcpy(itemName, command +20);
 
-     bool found = false
+     bool found = false;
 
        for (int i = 0; i<inventory.size(); i++){
-	 if (strcmp(inventory[i].name, itemName == 0)){
+	 if (strcmp(inventory[i].name, itemName) == 0){
 
-	     currentRoom->addItem(inventoru[i]);
+	     currentRoom->addItem(inventory[i]);
 	     cout << "You dropped" << inventory[i].name << endl;
 	     inventory.erase(inventory.begin() + i);
 
@@ -197,12 +197,12 @@ int main(){
        playing = false;
 
      }
-   for (int = 0, i <room.size(), i++){
+ }
+   for(int i = 0; i <room.size(); i++){
      delete room[i];
    }
    room.clear();
    return 0;
- }
 
  // delete to prevent memory leak
 }
