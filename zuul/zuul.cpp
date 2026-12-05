@@ -24,10 +24,10 @@ int main(){
 
   //create rooms
   room.push_back(new Room("The Grinch and his dog Max are plotting to steal Christmas.")); //0
-  room.push_back(new Room("blah blah blah ya yap")); //1
+  room.push_back(new Room("Maybe you'll find your true love with your third husband.")); //1
   room.push_back(new Room("Grandma, what big teeth you have!")); //2
   room.push_back(new Room("Tick tock. Tick tock. Tick tock.")); //3
-  room.push_back(new Room("Truly everyone is miserable at some point. Except the evil ones.")); //4
+  room.push_back(new Room("Everyone is miserable at some point. Except the evil ones.")); //4
   room.push_back(new Room("And then there were none...")); //5
   room.push_back(new Room("Empty brain. No ridges no lumps.")); //6
   room.push_back(new Room("Another scary thing. Alienation.")); //7
@@ -35,7 +35,7 @@ int main(){
   room.push_back(new Room("What an intelligent rat! Hope nothing bad happens to it.")); //9
   room.push_back(new Room("Illogical bureaucratic nightmare. Truly the top scariest things ever")); //10
   room.push_back(new Room("Big brother is always watching you.")); //11
-  room.push_back(new Room("Organ harvesting.")); //12
+  room.push_back(new Room("Organ harvesting, but you don't know till the end.")); //12
   room.push_back(new Room("I wish I had a painting that would turn ugly instead of me turning ugly.")); //13
   room.push_back(new Room("Thou mayest.")); //14
 
@@ -87,8 +87,8 @@ int main(){
   char command[100];
   char itemName[100];
   
-  cout << "Oh no! You got stuck inside a book with books. Collect all items to escape the Book of Books. GOOD LUCK." << endl;
-  cout << "Type HELP to see commands" << endl;
+  cout << "Oh no! You got stuck inside a book with books. Collect all items to escape the Book of Books. GOOD LUCK." << endl<<endl;
+  cout << "Type HELP to see commands" << endl<<endl;
 
  while(playing){
    currentRoom->display();
@@ -112,14 +112,16 @@ int main(){
      if (nextRoom != 0){
        currentRoom = nextRoom;
      }
+
+     //if you can't go in that direction
      else{
-       cout << "You cannot go in that direction" << endl;
+       cout << "You cannot go in that direction" << endl<< endl;
  }
 }
 
    // picking up an item
-   else if (strncmp(command, "take", 5)==0){
-     strcpy(itemName, command + 20);
+   else if (strncmp(command, "take ", 5)==0){
+     strcpy(itemName, command + 5);
 
 
      Item foundItem("");
@@ -127,16 +129,17 @@ int main(){
      if (currentRoom->removeItem(itemName, foundItem)){
        inventory.push_back(foundItem);
 
-       cout << "You took a " << foundItem.name << endl;
+       cout << "You took a " << foundItem.name << endl<<endl;
    }
+     //no item in room
      else{
-       cout<< "That's not in this room" << endl;
+       cout<< "That's not in this room" << endl<<endl;
      }
    }
    //dropping an item
 
-   else if (strncmp(command, "drop", 5)== 0){
-     strcpy(itemName, command +20);
+   else if (strncmp(command, "drop ", 5)== 0){
+     strcpy(itemName, command +5);
 
      bool found = false;
 
@@ -144,28 +147,30 @@ int main(){
 	 if (strcmp(inventory[i].name, itemName) == 0){
 
 	     currentRoom->addItem(inventory[i]);
-	     cout << "You dropped" << inventory[i].name << endl;
+	     cout << "You dropped: " << inventory[i].name << endl;
 	     inventory.erase(inventory.begin() + i);
 
 	     found = true;
 	   }
 
        }
+       //no item in inventory
      if (!found){
        cout << "You don't have that item." << endl;
      }
 
    }
-
+   
+   //inventory information
    else if (strcmp(command, "inventory")==0){
      cout << "Your inventory: " << endl;
 
      if (inventory.empty()){
-       cout << "Your inventory is empty" << endl;
+       cout << "Your inventory is empty" << endl<<endl;
      }
      else{
        for (int i = 0; i < inventory.size(); i++){
-	 cout << inventory[i].name << endl;
+	 cout << inventory[i].name << endl<<endl;
        }
      }
 
@@ -179,6 +184,7 @@ int main(){
      cout << "Dropping an item: drop [item name]" << endl;
      cout << "Check inventory: inventory" << endl;
      cout << "Quit the game: quit" << endl;
+     cout << endl;
    }
 
    //quit

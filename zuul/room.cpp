@@ -44,7 +44,7 @@ bool Room:: removeItem(const char name[], Item& foundItem) {
 
 //print descriptions, exits, and items
 void Room::display(){
-  cout << desc << endl;
+  cout <<"Room description: "<< desc << endl<<endl;
   cout << "There are exits" << endl;
   for (auto it = exit.begin(); it != exit.end(); it++){
     if(it->first == 0){
@@ -66,11 +66,11 @@ void Room::display(){
   cout << "Items in this room: " << endl;
 
   if (item.empty()){
-    cout << "none" <<endl;
+    cout << "none" <<endl<<endl;
   }
   else{
     for ( int i = 0; i < item.size(); i++){
-      cout << item[i].name << endl;
+      cout << item[i].name << endl<<endl;
     }
 
   }
