@@ -1,6 +1,7 @@
 #ifndef ITEM_H
 #define ITEM_H
 
+#include <cstring>
 using namespace std;
 
 struct Item{

@@ -13,6 +13,7 @@ Room :: Room(const char d[]){
 
 //add exit direction to room
 void Room::addExit(int direction, Room* room){
+
   exit[direction] = room;
 }
 
@@ -68,8 +69,8 @@ void Room::display(){
     cout << "none" <<endl;
   }
   else{
-    for ( int i = 0; i < items.size(); i++){
-      cout << items[i].name << endl;
+    for ( int i = 0; i < item.size(); i++){
+      cout << item[i].name << endl;
     }
 
   }
