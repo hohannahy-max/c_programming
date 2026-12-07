@@ -7,7 +7,7 @@ using namespace std;
 //vector of room pointers <Room*>
 
 Room :: Room(const char desc[]){
-  strcpy(desc, d);
+  strcpy(desc, desc);
 
 
 }
