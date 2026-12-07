@@ -18,6 +18,7 @@ class Room{
  public:
   Room(const char desc[]);
 
+
   void addExit(int direction, Room* room);
   Room* getExit(int direction);
 
