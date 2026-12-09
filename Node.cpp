@@ -16,7 +16,7 @@ Node::~Node(){
 
 Student* Node:: getStudent(){
 
-  return
+  return student;
 }
 
 void Node:: setNext(Node* newnext){
