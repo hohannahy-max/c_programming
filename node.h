@@ -13,7 +13,7 @@ class Node{
   Node(Student*);
 
 private:
-  in value;
+  int value;
   Node* next;
 };
 #endif

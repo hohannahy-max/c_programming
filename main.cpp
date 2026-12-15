@@ -32,6 +32,7 @@ void tailDel(){
   }
   
  void specificDel(){
+
  }
  
 void print(Node* next){
