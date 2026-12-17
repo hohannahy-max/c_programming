@@ -2,14 +2,9 @@
 #include "node.h"
 #include "student.h"
 
+//segmentation fault
 /*
-  Node* getNext() //get next Node pointer (10 points)
-
-Student* getStudent() //get student pointer (10 points)
-
 void setNext(Node*) //set the next pointer to the corresponding node pointer (10 points)
-
-Node(Student*) //constructor (10 points)
 
 ~Node() //destructor (10 points)
 
@@ -19,8 +14,17 @@ using namespace std;
 
 
 int main(){
-  add("George");
-  print(head);
-  add("Lisa");
-  print(head);
+
+  Student student1(100);
+  Student student2(200);
+
+  Node node1(&student1);
+  Node node2(&student2);
+
+
+  node1.setNext(&node2);
+  node2.setNext(nullptr);
+  cout << "Student: " <<  node1.getNext()->getStudent()->getID();
+  cout<< node2.getStudent()->getID()<< endl;
+  
 }

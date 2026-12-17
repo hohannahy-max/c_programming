@@ -1,3 +1,4 @@
+#include "student.h"
 #include "Node.h"
 #include <iostream>
 
@@ -5,7 +6,7 @@ using namespace std;
 
 Node::Node(Student* student) {
   this->student = student;
-  next = nullptr
+  next = nullptr;
 }
 
 Node::~Node(){

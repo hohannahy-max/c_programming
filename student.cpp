@@ -3,8 +3,8 @@
 
 using namespace std;
 
-Studnet:: Student(int id){
-this->id = id
+Student:: Student(int id){
+  this->id = id;
 
 }
 
