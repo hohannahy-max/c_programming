@@ -6,14 +6,14 @@ using namespace std;
 
 class Node{
  public:
-  ~Node();
-  Node* getNext();
-  Student* getStudent();
-  void setNext(Node*);
-  Node(Student*);
+  ~Node(); // destructor
+  Node* getNext(); //return pointer to next node
+  Student* getStudent(); //returns pointer to student
+  void setNext(Node* next); //sets next node pointer
+  Node(Student* student); //constructor. initializes node with student pointer
 
 private:
-  int value;
+  Student* student;
   Node* next;
 };
 #endif

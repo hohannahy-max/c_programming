@@ -1,17 +1,14 @@
-#include "node.h"
+#include "Node.h"
 #include <iostream>
 
 using namespace std;
 
-Node::Node(Student*) {
-  value = 0;
-  next = NULL
+Node::Node(Student* student) {
+  this->student = student;
+  next = nullptr
 }
 
 Node::~Node(){
-  delete &value;
-  next = NULL;
-  
 }
 
 Student* Node:: getStudent(){
@@ -20,7 +17,7 @@ Student* Node:: getStudent(){
 }
 
 void Node:: setNext(Node* newnext){
-  next = newnext;
+  this->next = next;
   
 }
 

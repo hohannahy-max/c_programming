@@ -7,8 +7,11 @@ using namespace std;
 
 class Student{
  public:
+  Student(int id);
+    int getID();
   
  private:
-  char* name;
+  int id;
 
 };
+#endif
