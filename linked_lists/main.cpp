@@ -1,3 +1,8 @@
+/*
+Name: Hannah Ho
+Project: Linked Lists
+Date: 12/17/26
+*/
 #include <iostream>
 #include "Node.h"
 #include "student.h"
