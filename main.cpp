@@ -1,5 +1,5 @@
 #include <iostream>
-#include "node.h"
+#include "Node.h"
 #include "student.h"
 
 //segmentation fault
@@ -24,7 +24,6 @@ int main(){
 
   node1.setNext(&node2);
   node2.setNext(nullptr);
-  cout << "Student: " <<  node1.getNext()->getStudent()->getID();
-  cout<< node2.getStudent()->getID()<< endl;
+  cout << "Student: " <<  node1.getStudent()->getID() << ", "<< node1.getNext()->getStudent()->getID();
   
 }

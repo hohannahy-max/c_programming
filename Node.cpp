@@ -18,7 +18,7 @@ Student* Node:: getStudent(){
 }
 
 void Node:: setNext(Node* newnext){
-  this->next = next;
+  this->next = newnext;
   
 }
 
